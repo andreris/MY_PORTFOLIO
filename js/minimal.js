@@ -63,15 +63,11 @@ if (panel) {
 const projectActions = document.getElementById('project-actions');
 for (const dialog of document.querySelectorAll('dialog[id^="project"]')) {
   dialog.append(projectActions.content.cloneNode(true));
-  const outside = event => {
-    const rect = dialog.getBoundingClientRect();
-    return event.target === dialog && (event.clientX < rect.left || event.clientX >= rect.right ||
-      event.clientY < rect.top || event.clientY >= rect.bottom);
-  };
-  let startedOutside = false;
-  dialog.addEventListener('pointerdown', event => { startedOutside = outside(event); });
+  const card = document.createElement('div');
+  card.className = 'project-card';
+  card.append(...dialog.childNodes);
+  dialog.append(card);
   dialog.addEventListener('click', event => {
-    if (startedOutside && outside(event)) dialog.close();
-    startedOutside = false;
+    if (event.target === dialog) dialog.close();
   });
 }
