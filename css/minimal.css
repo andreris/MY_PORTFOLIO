@@ -114,7 +114,7 @@ button{-webkit-appearance:none;appearance:none;margin:0}
 .portfolio section{grid-template-columns:repeat(3,minmax(0,1fr));gap:33px 26px}
 .portfolio .case-visual{aspect-ratio:241/132;font-size:11px;gap:6px}
 .portfolio .case-visual span{padding:7px}
-.portfolio .title{font:400 18px/22px Inter,sans-serif;margin:15px 0 5px}
+.portfolio .title{font:600 18px/22px Inter,sans-serif;margin:15px 0 5px}
 .portfolio article p{font:400 14px/17px Inter,sans-serif;min-height:51px}
 .portfolio .more{width:241px;margin:28px auto 0;font:400 18px/40px Inter,sans-serif;background:#cacaca}
 .dark .portfolio .more{background:#333}
@@ -192,7 +192,6 @@ button{-webkit-appearance:none;appearance:none;margin:0}
  }
  #credenciales{padding-top:1px}
  .portfolio>div{width:775px}
- .portfolio .title{font-weight:600}
 }
 @media(min-width:1101px) and (max-width:1160px){
  main.portfolio{--start:calc(100vw - var(--panel-gap) - 508px)}
