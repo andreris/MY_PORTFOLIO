@@ -249,3 +249,14 @@ button{-webkit-appearance:none;appearance:none;margin:0}
   background:#fff200 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/svg%3E") center/19px no-repeat;
  }
 }
+
+.project-actions{display:flex;gap:10px;margin-top:22px}
+.project-actions button{
+ display:flex;align-items:center;justify-content:center;gap:6px;flex:1;
+ border-radius:10px;min-height:48px;color:#101010;background:#fff200;
+ font:600 clamp(15px,4.7vw,18px)/1.2 Inter,sans-serif;cursor:default;opacity:1;
+ -webkit-text-fill-color:currentColor
+}
+.project-actions svg{width:23px;height:23px;flex:none}
+.project-actions .canva{color:white;background:linear-gradient(120deg,#007e86,#3156cd 53%,#7520cb)}
+@media(max-width:360px){dialog{padding:20px}.project-actions{gap:8px}}
