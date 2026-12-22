@@ -61,3 +61,53 @@ if (panel) {
   showView();
 }
 
+
+/* Keep the brand visible while the controls follow the scroll direction. */
+const phone = matchMedia('(max-width:639px)');
+const reduceMotion = matchMedia('(prefers-reduced-motion:reduce)');
+const controls = document.querySelector('.header-tools');
+let settleTimer;
+let lift = 0;
+let previousY = 0;
+function mobileY(){
+  const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  return Math.min(max, Math.max(0, window.scrollY));
+}
+function drawHeader(value){
+  lift = value;
+  document.body.style.setProperty('--header-lift', -value + 'px');
+}
+function resetHeader(){
+  clearTimeout(settleTimer);
+  document.body.classList.remove('header-settling');
+  previousY = mobileY();
+  drawHeader(0);
+}
+function scrollHeader(){
+  if (!phone.matches) return;
+  clearTimeout(settleTimer);
+  document.body.classList.remove('header-settling');
+  const y = mobileY();
+  const delta = y - previousY;
+  previousY = y;
+  if (!y || toggle.getAttribute('aria-expanded') === 'true' ||
+      toggle.matches(':focus-visible') || controls.querySelector(':focus-visible')){
+    drawHeader(0);
+  } else if (delta) {
+    const next = Math.min(83, Math.max(0, lift + delta));
+    drawHeader(reduceMotion.matches ? (delta < 0 ? 0 : y > 82 ? 83 : 0) : next);
+    if (lift > 0 && lift < 83) {
+      settleTimer = setTimeout(() => {
+        document.body.classList.add('header-settling');
+        drawHeader(delta > 0 && y > 32 ? 83 : 0);
+      }, 140);
+    }
+  }
+}
+window.addEventListener('scroll', scrollHeader, {passive:true});
+window.addEventListener('pageshow', resetHeader);
+phone.addEventListener('change', resetHeader);
+toggle.addEventListener('click', resetHeader);
+document.addEventListener('focusin', e => {
+  if (phone.matches && (e.target === toggle || controls.contains(e.target))) resetHeader();
+});
