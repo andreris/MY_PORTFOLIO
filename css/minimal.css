@@ -153,19 +153,18 @@ button{-webkit-appearance:none;appearance:none;margin:0}
 @media(max-width:639px){
  body{--mobile-width:min(86vw,390px);--tools-width:162px}
  .site-header,.header-tools,main.home,main.portfolio{width:var(--mobile-width);max-width:none;margin:0 auto}
- html{scroll-padding-top:186px}
- .site-header{position:sticky;inset:0 auto auto;padding-top:42px;height:186px}
+ .site-header{position:relative;padding-top:42px;height:186px}
  .brand{width:170px;margin:auto;font:800 20px/46px Inter}
  .site-header::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:#111;z-index:-1}
  .site-header{isolation:isolate;z-index:2}
  .header-tools>.social-link,.site-header .menu-toggle{background:#303030;color:#fff}
  .header-tools>.social-link:is(:hover,:focus-visible),.site-header .menu-toggle:is(:hover,:focus-visible,[aria-expanded=true]){background:#fff200;color:#111}
- .header-tools{position:fixed;top:110px;left:0;right:0;width:var(--tools-width);gap:12px;pointer-events:none}
+ .header-tools{top:110px;left:0;right:0;width:var(--tools-width);gap:12px;pointer-events:none}
  .header-tools>*{pointer-events:auto}
  .menu-toggle{display:grid;place-items:center;position:absolute;left:calc(50% + var(--tools-width)/2 - 46px);top:110px;width:46px;height:46px;border-radius:50%;background:var(--paper)}
  .menu-toggle span{width:20px;height:4px;background:currentColor;border-radius:3px;box-shadow:0 -7px,0 7px;opacity:.7}
  .site-nav{display:none;position:absolute;top:168px;width:100%;margin:0;padding:8px;gap:2px;background:var(--paper);border-radius:18px;box-shadow:0 12px 40px #0002;z-index:5}
- .menu-toggle[aria-expanded=true]+nav{display:grid;max-height:calc(100vh - 176px);max-height:calc(100dvh - 176px);overflow-y:auto;overscroll-behavior:contain}
+ .menu-toggle[aria-expanded=true]+nav{display:grid}
  .site-nav>*{font-size:20px;padding-left:16px;height:48px}
  .mobile-title{display:block;text-align:center;font:700 27px/33px Inter;margin:27px auto 37px}
  .portfolio article p{min-height:30px}
@@ -177,7 +176,7 @@ button{-webkit-appearance:none;appearance:none;margin:0}
  .home .code-lines{padding:6% 0;line-height:1.5}
 }
 @media(max-width:310px){body{--tools-width:148px}.header-tools{gap:5px}}
-
+@media(max-width:639px){.site-header{inset:auto}}
 @media(min-width:1101px) and (max-width:1160px){.portfolio{width:508px;margin-left:calc(96% - 508px)}.portfolio section{grid-template-columns:repeat(2,1fr)}}
 
 #credenciales h2{margin:0 0 10px;font:700 22px/27px Inter,sans-serif}
