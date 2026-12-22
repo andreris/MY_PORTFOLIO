@@ -266,3 +266,38 @@ button{-webkit-appearance:none;appearance:none;margin:0}
 .project-actions svg{width:23px;height:23px;flex:none}
 .project-actions .canva{color:white;background:linear-gradient(120deg,#007e86,#3156cd 53%,#7520cb)}
 @media(max-width:360px){.project-card{padding:20px}.project-actions{gap:8px}}
+
+/* Navegación ANDRERIS: el panel conserva las coordenadas del menú. */
+.site-header .site-nav{--muted:#f6f6f6;color:#fff200}
+.site-header .site-nav::before{display:none}
+.site-header .site-nav>a{
+  font-family:Inter,Arial,sans-serif;
+  font-weight:550;
+  letter-spacing:-.045em;
+}
+.site-header .site-nav>a:is(.lit,:focus-visible,:hover){color:#fff200}
+.site-header .site-nav>a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.site-header .site-nav>a::after{
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 13L13 3M4 3h9v9'/%3E%3C/svg%3E");
+  opacity:.55;transform:none;
+}
+.site-header .site-nav>a:is(.lit,:focus-visible,:hover)::after{opacity:1}
+@media(min-width:640px){
+  body:has(>.site-header)::before{
+    content:"";position:fixed;inset:0 auto 0 0;z-index:-1;
+    background:#111;width:min(46.5vw,calc(7.5vw + clamp(245px,35vw,280px) + 4vw));
+  }
+  .site-header .site-nav>a{font-size:clamp(20px,2.8vw,24px)}
+}
+@media(min-width:900px) and (max-width:1100px){
+  body:has(>.site-header)::before{width:min(42vw,calc(96vw - 513px))}
+}
+@media(min-width:1101px){
+  body:has(>.site-header)::before{
+    width:min(max(32vw,calc(3vw + 286px)),calc(100vw - var(--panel-gap) - 780px));
+  }
+  .site-header .site-nav>a{font-size:clamp(24px,1.95vw,28px)}
+}
+@media(max-width:639px){
+  .site-header .site-nav{background:#111}
+}
