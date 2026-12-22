@@ -39,6 +39,15 @@ document.addEventListener('focusin',event=>{
 });
 matchMedia('(max-width:639px)').addEventListener('change',()=>setMenu(false));
 
+const contentPane = document.createElement('div');
+contentPane.className = 'content-pane';
+const pageMain = document.querySelector('main');
+const mobileTitle = document.querySelector('.mobile-title');
+if (pageMain && document.querySelector('.site-header')) {
+  (mobileTitle || pageMain).before(contentPane);
+  if (mobileTitle) contentPane.append(mobileTitle);
+  contentPane.append(pageMain);
+}
 const panel = document.querySelector('.portfolio');
 if (panel) {
   function showView() {
@@ -52,6 +61,7 @@ if (panel) {
     document.title = current.textContent + ' | André Rivera';
     highlight(current);
     panel.scrollTop = 0;
+    contentPane.scrollTop = 0;
     window.scrollTo(0,0);
     if (/^#project[01245]$/.test(location.hash)) {
       document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'center'});
@@ -70,8 +80,8 @@ let settleTimer;
 let lift = 0;
 let previousY = 0;
 function mobileY(){
-  const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  return Math.min(max, Math.max(0, window.scrollY));
+  const max = Math.max(0, contentPane.scrollHeight - contentPane.clientHeight);
+  return Math.min(max, Math.max(0, contentPane.scrollTop));
 }
 function drawHeader(value){
   lift = value;
@@ -104,7 +114,7 @@ function scrollHeader(){
     }
   }
 }
-window.addEventListener('scroll', scrollHeader, {passive:true});
+contentPane.addEventListener('scroll', scrollHeader, {passive:true});
 window.addEventListener('pageshow', resetHeader);
 phone.addEventListener('change', resetHeader);
 toggle.addEventListener('click', resetHeader);
