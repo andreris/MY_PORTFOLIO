@@ -104,12 +104,12 @@ function scrollHeader(){
       toggle.matches(':focus-visible') || controls.querySelector(':focus-visible')){
     drawHeader(0);
   } else if (delta) {
-    const next = Math.min(83, Math.max(0, lift + delta));
-    drawHeader(reduceMotion.matches ? (delta < 0 ? 0 : y > 82 ? 83 : 0) : next);
-    if (lift > 0 && lift < 83) {
+    const next = Math.min(75, Math.max(0, lift + delta));
+    drawHeader(reduceMotion.matches ? (delta < 0 ? 0 : y > 74 ? 75 : 0) : next);
+    if (lift > 0 && lift < 75) {
       settleTimer = setTimeout(() => {
         document.body.classList.add('header-settling');
-        drawHeader(delta > 0 && y > 32 ? 83 : 0);
+        drawHeader(delta > 0 && y > 32 ? 75 : 0);
       }, 140);
     }
   }
