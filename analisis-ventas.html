@@ -10,6 +10,9 @@ html.preparing.waiting::after{opacity:1;pointer-events:auto}
 </style>
 <script>
 (() => {
+  const navigation = performance.getEntriesByType('navigation')[0];
+  if (navigation && navigation.type !== 'navigate') return;
+  if (document.referrer && new URL(document.referrer).origin === location.origin) return;
   const root = document.documentElement.classList;
   root.add('preparing');
   let shown = 0, done = false;
