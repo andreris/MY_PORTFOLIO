@@ -64,9 +64,37 @@ const projectActions = document.getElementById('project-actions');
 for (const dialog of document.querySelectorAll('dialog[id^="project"]')) {
   dialog.append(projectActions.content.cloneNode(true));
   const card = document.createElement('div');
-  card.className = 'project-card';
-  card.append(...dialog.childNodes);
+  card.className = 'project-card case-study';
+  const body = document.createElement('div');
+  body.className = 'case-body';
+  const info = document.createElement('div');
+  info.className = 'case-info';
+  const title = dialog.querySelector('h2');
+  title.id = dialog.id + '-title';
+  dialog.setAttribute('aria-labelledby', title.id);
+  card.append(dialog.querySelector('form'));
+  info.append(...dialog.childNodes);
+  const gallery = document.createElement('div');
+  gallery.className = 'case-images';
+  for (const number of ['01', '02']) {
+    const figure = document.createElement('figure');
+    const label = document.createElement('figcaption');
+    label.textContent = 'Dashboard ' + number;
+    figure.append(label);
+    gallery.append(figure);
+    document.querySelector('[data-open="' + dialog.id + '"]').addEventListener('click', loadImage, {once:true});
+    function loadImage() {
+      if (!dialog.open) return;
+      const image = new Image();
+      image.alt = title.textContent + ' — ' + label.textContent;
+      image.onload = () => figure.replaceChildren(image);
+      image.src = 'assets/dashboards/' + dialog.id + '/' + number + '.png';
+    }
+  }
+  body.append(gallery, info);
+  card.append(body);
   dialog.append(card);
+  dialog.addEventListener('close', () => { card.scrollTop = 0; });
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
   });
