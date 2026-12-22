@@ -1,11 +1,13 @@
 @font-face{font-family:"Blauer Nue";src:local("Blauer Nue Regular"),local("BlauerNue-Regular"),local("Blauer Nue");font-weight:400;font-display:swap}
 :root{--display-type:"Blauer Nue",Jost,Inter,sans-serif}
 #trabajos .title,.hero h1,body:has(#trabajos:not([hidden])) .mobile-title{
- font-family:var(--display-type);font-weight:400;letter-spacing:-.02em;line-height:1.14
+ font-family:var(--display-type);font-weight:500;letter-spacing:-.035em;line-height:1.14
 }
 #trabajos .title{font-size:clamp(24px,2vw,30px);text-wrap:balance}
 .hero h1{max-width:17em;font-size:clamp(38px,5.6vw,92px);overflow-wrap:anywhere}
 .hero small{display:block;font-weight:500;letter-spacing:.26em}
+.tools{font-weight:600;letter-spacing:.14em}
+.result strong{font-weight:600;font-size:1.125em;letter-spacing:-.025em}
 @media(max-width:639px){
  body:has(#trabajos:not([hidden])) .mobile-title{font-size:34px;margin:26px auto 28px}
  #trabajos section{gap:36px}
