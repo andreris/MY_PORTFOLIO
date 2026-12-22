@@ -1,4 +1,4 @@
-(()=>{const body=document.body;let stored;try{stored=localStorage.getItem('andreris-theme')}catch(e){}if(stored==='dark')body.classList.add('dark');const t=document.querySelector('.theme-toggle');function update(){let dark=body.classList.contains('dark');t.textContent=dark?'☀':'☾';t.setAttribute('aria-label',dark?'Activar modo claro':'Activar modo oscuro')}if(t){update();t.addEventListener('click',()=>{body.classList.toggle('dark');try{localStorage.setItem('andreris-theme',body.classList.contains('dark')?'dark':'light')}catch(e){}update()})}let page=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('.site-nav a').forEach(a=>{if(a.getAttribute('href')===page)a.setAttribute('aria-current','page')})})();
+(()=>{let page=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('.site-nav a').forEach(a=>{if(a.getAttribute('href')===page)a.setAttribute('aria-current','page')})})();
 
 document.querySelectorAll('[data-open]').forEach(button => {
   button.onclick = () => document.getElementById(button.dataset.open).showModal();
