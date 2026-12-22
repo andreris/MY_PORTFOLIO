@@ -310,7 +310,8 @@ button{-webkit-appearance:none;appearance:none;margin:0}
   font:700 12px/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;
 }
 #trabajos .project-cta svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2}
-#trabajos .project-row:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#trabajos .project-row:focus{outline:none}
+#trabajos .project-row:focus-visible .project-cta{outline:2px solid currentColor;outline-offset:4px}
 @container (min-width:490px){
   #trabajos .project-row{grid-template-columns:45% minmax(0,1fr);gap:3.5%}
   #trabajos .case-visual{min-height:155px}
