@@ -64,5 +64,5 @@
     transform:translateY(0);
     transition:opacity 230ms ease-out var(--delay,35ms),transform 320ms cubic-bezier(.22,1,.36,1) var(--delay,35ms),color 180ms ease;
   }
-  .site-header .menu-toggle{transition:background-color 200ms ease,color 200ms ease,transform 170ms ease-out}
+  body:not(.header-settling) .site-header .menu-toggle{transition:background-color 200ms ease,color 200ms ease}
 }
