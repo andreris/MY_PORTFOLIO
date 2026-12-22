@@ -156,7 +156,7 @@ button{-webkit-appearance:none;appearance:none;margin:0}
  .site-header{position:relative;padding-top:42px;height:186px}
  .brand{width:170px;margin:auto;font:800 20px/46px Inter}
  .site-header::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:#111;z-index:-1}
- .site-header{isolation:isolate}
+ .site-header{isolation:isolate;z-index:2}
  .header-tools>.social-link,.site-header .menu-toggle{background:#303030;color:#fff}
  .header-tools>.social-link:is(:hover,:focus-visible),.site-header .menu-toggle:is(:hover,:focus-visible,[aria-expanded=true]){background:#fff200;color:#111}
  .header-tools{top:110px;left:0;right:0;width:var(--tools-width);gap:12px;pointer-events:none}
@@ -346,4 +346,7 @@ button{-webkit-appearance:none;appearance:none;margin:0}
 @media(min-width:1101px){
  main.home.about{padding-top:clamp(25px,50vh - 302px,130px)}
 }
-@media(max-width:639px){main.home.about{padding-top:28px}}
+@media(max-width:639px){
+ main.home.about{padding-top:28px}
+ .about-photo{grid-row:1;margin:0}
+}
